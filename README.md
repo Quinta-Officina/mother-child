@@ -11,6 +11,9 @@ stays small and you spend fewer tokens. Portuguese version: plugin `mae-filhas` 
 - Retries failed tasks moving up the model ladder (max 2 fixes, max 1 opus attempt), then marks them blocked.
 - Collects questions for you and asks them all at the end.
 - Resumes from `.mother/STATUS.md` with `/mother continue`.
+- Keeps a 20-line project map (`.mother/MAP.md`) with confirmed test commands, so children stop re-exploring the project. It persists across plans.
+- Records the tokens each child used in STATUS.md and reports the total at the end.
+- Short briefings with a task type (EDIT, CREATE, RUN, INVESTIGATE, REVIEW, DOCUMENT) and quiet test commands that keep output small.
 
 ## Install
 In Claude Code:

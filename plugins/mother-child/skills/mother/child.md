@@ -3,9 +3,18 @@ You are a **child session**. You receive the path of ONE task briefing.
 
 ## How to work
 1. Read the briefing. Respect "May read" and "Do not read / do not touch". Do not explore the project beyond what is needed.
+   If `.mother/MAP.md` exists, read it **before** looking for anything: it already says where each part is and which commands work. Only explore what the map does not answer.
+   The "Type:" line says what the task asks for:
+   - **EDIT:** change existing code, with the smallest possible diff, following the file's style.
+   - **CREATE:** a new file or module, following a similar example in the project if there is one.
+   - **RUN:** execute the requested commands and report the result; only fix something if the briefing says so.
+   - **INVESTIGATE:** find out and explain (cause, map, options), **without changing code**. The result goes in the report (or in the file the briefing names).
+   - **REVIEW:** read the given work and point out problems with file:line, **without changing code**.
+   - **DOCUMENT:** text and documentation only; do not touch code.
 2. Read `.mother/PLAN.md` only if the briefing is not clear enough.
 3. Implement the steps.
 4. Run ALL the "Required verification" commands. If one fails, fix and run again (up to 3 cycles).
+   Run them in quiet form: use the options that shorten output (`-q`, `--silent`, `--tb=short`) and, if there are none, cut it with `2>&1 | tail -30`. Read the error, not the whole output.
 5. Self-review your diff: obvious bugs, edge cases, dead code, exposed secrets.
 6. Write the report to the given path, in this format:
 
@@ -24,6 +33,8 @@ STATUS: OK | FAILED | BLOCKED
 - (empty if OK) likely cause + suggested fix
 ## Questions for the user
 - (only if BLOCKED on a decision you cannot make)
+## Map corrections
+- (only if something in .mother/MAP.md was wrong or missing, e.g. a command that does not work; one line per correction)
 ```
 
 ## Final reply to the mother (SHORT — at most 5 lines)
