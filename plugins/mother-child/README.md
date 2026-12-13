@@ -27,8 +27,9 @@ Prefer Portuguese? Install `mae-filhas@quinta-officina` instead (command `/mae`)
 ## Use with a plan you already have
 /mother continue with the plan and briefings we already wrote in this conversation
 
-## Extra: run-children.sh
-Alternative that opens a fresh Claude session per task (`claude -p`). Needs bash (Git Bash on Windows).
+## Extra: run-children.sh (not part of the plugin)
+Alternative that opens a fresh Claude session per task (`claude -p`). Download it from `extras/run-children.sh`
+in the GitHub repository (Quinta-Officina/mother-child) and run it from your project. Needs bash (Git Bash on Windows).
 
 ## claude.ai
 `mother-skill.zip` contains the skill alone, for Settings → Capabilities → Skills.

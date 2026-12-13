@@ -24,8 +24,9 @@ Depois de instalar (opção A), reabra a sessão com `claude --continue` e digit
    /mae continuar com o plano e os briefings que já escrevemos nesta conversa
 A mãe pula o planejamento e começa a delegar.
 
-## Extra: rodar-filhas.sh
-Alternativa que abre uma sessão nova do Claude por tarefa (claude -p). Precisa de Git Bash no Windows.
+## Extra: rodar-filhas.sh (fora do plugin)
+Alternativa que abre uma sessão nova do Claude por tarefa (claude -p). Fica em `extras/rodar-filhas.sh` neste
+repositório, fora do plugin: baixe para o seu projeto e rode de lá. Precisa de Git Bash no Windows.
 
 ## Versão em inglês
 O plugin `mother-child` (comando `/mother`) é a mesma skill em inglês. Instale com:
