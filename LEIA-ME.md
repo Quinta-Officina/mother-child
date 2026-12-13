@@ -32,3 +32,6 @@ repositório, fora do plugin: baixe para o seu projeto e rode de lá. Precisa de
 O plugin `mother-child` (comando `/mother`) é a mesma skill em inglês. Instale com:
    /plugin install mother-child@quinta-officina
 Instale só um dos dois: eles fazem a mesma coisa (pastas `.mae/` e `.mother/`).
+
+## Privacidade
+O plugin não coleta dados. Veja a política de privacidade: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md

@@ -34,3 +34,6 @@ in this repository, outside the plugin: download it into your project and run it
 ## claude.ai
 `mother-skill.zip` contains the skill alone, for Settings → Capabilities → Skills.
 Chat on claude.ai has no subagents, so there it only plans and writes briefings.
+
+## Privacy
+The plugin collects no data. See the privacy policy: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md
