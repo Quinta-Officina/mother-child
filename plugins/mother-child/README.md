@@ -1,39 +1,27 @@
-# mother-child — lean orchestrator for Claude Code
+# mother-child: lean orchestrator
 
 A "mother" session plans the work in files and delegates each task to a "child" subagent
 with a clean context. The mother reads back only a 5-line status, so her context window
-stays small and you spend fewer tokens. Portuguese version: plugin `mae-filhas` (see LEIA-ME.md).
+stays small and you spend fewer tokens. A Portuguese version is available as the plugin `mae-filhas`.
 
 ## What it does
-- Writes the plan, one briefing per task and a status table to `.mother/`.
-- Picks a model per task: **haiku** by default, **sonnet** for complex work, **opus** only when sonnet failed twice, for pure architecture decisions, or for the final review of critical code.
-- Checks every "OK" itself: runs one test command reading only the exit code, and checks that no forbidden file was changed.
+- Writes the plan, one briefing per task and a status table to the `.mother/` folder.
+- Picks a model per task: haiku by default, sonnet for complex work, opus only when sonnet failed twice, for pure architecture decisions, or for the final review of critical code.
+- Checks every "OK" itself: runs one test and reads only the result, and checks that no forbidden file was changed.
 - Retries failed tasks moving up the model ladder (max 2 fixes, max 1 opus attempt), then marks them blocked.
 - Collects questions for you and asks them all at the end.
-- Resumes from `.mother/STATUS.md` with `/mother continue`.
+- Resumes from the saved status file with `/mother continue`.
 
-## Install
-In Claude Code:
-
-```
-/plugin marketplace add Quinta-Officina/mother-child
-/plugin install mother-child@quinta-officina
-```
-
-Restart Claude Code. Try: `/mother <your goal>` or `/mother continue`
-
-Prefer Portuguese? Install `mae-filhas@quinta-officina` instead (command `/mae`). Install only one of the two.
+## How to use
+After adding the plugin, ask for work with `/mother` followed by your goal, or resume with `/mother continue`.
+Install only one of the two language versions, since both do the same thing.
 
 ## Use with a plan you already have
-/mother continue with the plan and briefings we already wrote in this conversation
-
-## Extra: run-children.sh (not part of the plugin)
-Alternative that opens a fresh Claude session per task (`claude -p`). Download it from `extras/run-children.sh`
-in the GitHub repository (Quinta-Officina/mother-child) and run it from your project. Needs bash (Git Bash on Windows).
+Ask: /mother continue with the plan and briefings we already wrote in this conversation
 
 ## claude.ai
-`mother-skill.zip` contains the skill alone, for Settings → Capabilities → Skills.
-Chat on claude.ai has no subagents, so there it only plans and writes briefings.
+The skill alone is also packaged as a zip file in the project repository for use in chat.
+Chat has no subagents, so there it only plans and writes briefings.
 
 ## Privacy
-The plugin collects no data. See the privacy policy: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md
+The plugin collects no data. The privacy policy is in the PRIVACY file of the project repository.

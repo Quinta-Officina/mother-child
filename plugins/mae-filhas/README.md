@@ -1,37 +1,27 @@
-# mae-filhas — instalação
+# mae-filhas: orquestrador enxuto
 
-## Opção A (recomendada): plugin no Claude Code — skill /mae + subagente filha
-No Claude Code (qualquer projeto), digite:
+Uma sessão "mãe" planeja o trabalho em arquivos e delega cada tarefa a um subagente "filha"
+com contexto limpo. A mãe lê de volta só um status curto, então o contexto dela fica pequeno
+e você gasta menos tokens. Há uma versão em inglês, o plugin `mother-child`.
 
-```
-/plugin marketplace add Quinta-Officina/mother-child
-/plugin install mae-filhas@quinta-officina
-```
+## O que faz
+- Escreve o plano, um briefing por tarefa e uma tabela de status na pasta `.mae/`.
+- Escolhe o modelo por tarefa: haiku por padrão, sonnet para trabalho complexo, opus só quando o sonnet falhou duas vezes, para decisões de arquitetura ou na revisão final de código crítico.
+- Confere cada "OK" por conta própria: roda um teste e lê só o resultado, e verifica se nenhum arquivo proibido foi alterado.
+- Refaz tarefas que falharam subindo a escada de modelos (máx. 2 correções, máx. 1 tentativa com opus) e depois marca como bloqueada.
+- Junta as dúvidas para você e pergunta todas no final.
+- Retoma do arquivo de status salvo com `/mae continuar`.
 
-Reinicie o Claude Code. Teste com: `/mae continuar` (ou `/mae <seu objetivo>`).
-Fica disponível em TODOS os seus projetos.
-
-Sem internet ou para testar uma cópia local: baixe este repositório, descompacte num lugar fixo
-(ex.: `C:\dev\mother-child`) e use `/plugin marketplace add C:\dev\mother-child`.
-
-## Opção B: skill na sua conta do claude.ai (site/app)
-Envie o arquivo `mae-skill.zip` em Configurações → Capacidades → Skills → Enviar skill.
-Observação: no chat do claude.ai não existem subagentes; lá a skill serve para planejar e
-gerar os briefings. A execução automática pelas filhas acontece no Claude Code.
+## Como usar
+Depois de adicionar o plugin, peça trabalho com `/mae` seguido do seu objetivo, ou retome com `/mae continuar`.
+Use só uma das duas versões de idioma, porque as duas fazem a mesma coisa.
 
 ## Usar na sessão mãe que você já tem
-Depois de instalar (opção A), reabra a sessão com `claude --continue` e digite:
-   /mae continuar com o plano e os briefings que já escrevemos nesta conversa
-A mãe pula o planejamento e começa a delegar.
+Peça: /mae continuar com o plano e os briefings que já escrevemos nesta conversa
 
-## Extra: rodar-filhas.sh (fora do plugin)
-Alternativa que abre uma sessão nova do Claude por tarefa (claude -p). Baixe em `extras/rodar-filhas.sh` no
-repositório do GitHub (Quinta-Officina/mother-child) e rode a partir do seu projeto. Precisa de Git Bash no Windows.
-
-## Versão em inglês
-O plugin `mother-child` (comando `/mother`) é a mesma skill em inglês. Instale com:
-   /plugin install mother-child@quinta-officina
-Instale só um dos dois: eles fazem a mesma coisa (pastas `.mae/` e `.mother/`).
+## claude.ai
+A skill sozinha também está empacotada num arquivo zip no repositório do projeto, para uso no chat.
+O chat não tem subagentes, então lá ela só planeja e escreve os briefings.
 
 ## Privacidade
-O plugin não coleta dados. Veja a política de privacidade: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md
+O plugin não coleta dados. A política de privacidade está no arquivo PRIVACY do repositório do projeto.
