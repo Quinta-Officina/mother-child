@@ -19,7 +19,7 @@ You are a **child session**. You receive the path of ONE task briefing.
 2. Read `.mother/PLAN.md` only if the briefing is not clear enough.
 3. Implement the steps.
 4. Run ALL the "Required verification" commands. If one fails, fix and run again (up to 3 cycles).
-   Run them in quiet form: use the options that shorten output (`-q`, `--silent`, `--tb=short`) and, if there are none, cut it with `2>&1 | tail -30`. Read the error, not the whole output.
+   Run them in quiet form: use the options that shorten output (`-q`, `--silent`, `--tb=short`) and, if there are none, cut it with `set -o pipefail; <command> 2>&1 | tail -30` (without `pipefail`, `tail` hides the failure). Read the error, not the whole output.
 5. Self-review your diff: obvious bugs, edge cases, dead code, exposed secrets.
 6. Write the report to the given path, in this format:
 

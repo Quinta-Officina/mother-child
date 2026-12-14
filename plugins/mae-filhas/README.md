@@ -1,4 +1,26 @@
-# mae-filhas — instalação
+# mae-filhas — sessão mãe + filhas para o Claude Code
+
+A mãe planeja em arquivos e delega cada tarefa a uma filha (subagente) com contexto limpo, lendo de volta só um status curto. Versão em inglês: plugin `mother-child`.
+
+## Para que serve e para quem é
+
+**O problema.** Numa sessão longa do Claude Code, cada mensagem carrega a conversa inteira junto, então o consumo cresce conforme o contexto cresce. Em planos com limite de uso apertado (como o Claude Pro), uma tarefa grande pode gastar o limite do período.
+
+**A ideia.** Manter a sessão principal pequena. A "mãe" guarda só caminhos de arquivos e status de 5 linhas. O trabalho acontece em subagentes "filhas", cada uma com um contexto pequeno e limpo, e os detalhes ficam em arquivos (`.mae/`) que qualquer sessão pode reler, até uma sessão nova.
+
+**Feito para**
+- Quem usa o plano básico ou limitado (Claude Pro ou parecido) e quer que projetos de várias etapas caibam no limite.
+- Iniciantes que querem um fluxo pronto: dois comandos `/plugin`, sem instalar mais nada (sem Node, Python ou hooks).
+- Quem prefere modelos baratos por padrão (Haiku) e só paga por um maior quando a tarefa pede.
+
+**Provavelmente não é para**
+- Tarefas pequenas e únicas: peça direto ao Claude; o fluxo tem um custo próprio.
+- Quem quer TDD obrigatório, varredura de segurança, muitos agentes especializados ou suporte a outras ferramentas. Frameworks maiores (como ECC ou Superpowers) fazem isso, ao custo de mais contexto.
+- Quem tem uso ilimitado ou orçamento de API e valoriza mais a velocidade que o custo.
+
+**Seja realista.** As filhas também gastam o seu limite de uso. A economia vem de manter cada contexto pequeno (e de modelos baratos fazendo o trabalho simples), não de o trabalho sair de graça. Ainda não publicamos medições: meça a sua com `/context` e com a coluna `tokens` que a mãe mantém no `.mae/STATUS.md`.
+
+## Instalação
 
 ## Opção A (recomendada): plugin no Claude Code — skill /mae + subagente filha
 No Claude Code (qualquer projeto), digite:

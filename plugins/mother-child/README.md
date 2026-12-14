@@ -4,6 +4,24 @@ A "mother" session plans the work in files and delegates each task to a "child" 
 with a clean context. The mother reads back only a 5-line status, so her context window
 stays small and you spend fewer tokens. Portuguese version: plugin `mae-filhas` (see LEIA-ME.md).
 
+## Why it exists, and who it is for
+
+**The problem.** In a long Claude Code session, every message carries the whole conversation with it, so usage grows as the context grows. On plans with tight usage limits (such as Claude Pro), one big task can use up the limit for the period.
+
+**The idea.** Keep the main session small. The "mother" holds only file paths and 5-line statuses. The work happens in "child" subagents, each with its own small, clean context, and the details live in files (`.mother/`) that anyone can re-read at any time, including a brand-new session.
+
+**Made for**
+- People on a basic or limited plan (Claude Pro or similar) who want multi-step projects to fit inside the limit.
+- Beginners who want a ready-made workflow: two `/plugin` commands, nothing else to install (no Node, Python or hooks).
+- Anyone who prefers cheap models by default (Haiku) and is happy to pay for a bigger one only when a task needs it.
+
+**Probably not for**
+- Small one-shot tasks: ask Claude directly; the workflow has some overhead of its own.
+- People who want enforced TDD, security scanning, many specialized agents or support for other tools. Larger frameworks (such as ECC or Superpowers) do that, at the cost of more context.
+- Unlimited or API budgets where speed matters more than cost.
+
+**Be realistic.** Subagents still use your usage limit. The saving comes from keeping every context small (and cheap models doing the simple work), not from the work being free. We have not published benchmarks yet: measure your own with `/context` and with the `tokens` column the mother keeps in `.mother/STATUS.md`.
+
 ## What it does
 - Writes the plan, one briefing per task and a status table to `.mother/`.
 - Picks a model per task: **haiku** by default, **sonnet** for complex work, **opus** only when sonnet failed twice, for pure architecture decisions, or for the final review of critical code.

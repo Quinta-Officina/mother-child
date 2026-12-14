@@ -76,8 +76,9 @@ With the type, the briefing can be shorter: do not explain what "edit" or "revie
 
 ### Quiet commands (for "Required verification" and "Mother's check")
 Write commands in the form that produces the least output, so the child spends less reading results:
-- use the tool's quiet options: `pytest -q --tb=short`, `npm test --silent`, `go test ./... 2>&1 | tail -20`, `git status -sb`, `git diff --stat`;
-- when there is no quiet option, cut the output: `<command> 2>&1 | tail -30`;
+- use the tool's quiet options: `pytest -q --tb=short`, `npm test --silent`, `set -o pipefail; go test ./... 2>&1 | tail -20`, `git status -sb`, `git diff --stat`;
+- when there is no quiet option, cut the output: `set -o pipefail; <command> 2>&1 | tail -30`. **Without `set -o pipefail`, `tail` hides the failure** (the exit code becomes `tail`'s, always 0);
+- **in the "Mother's check" never use a pipe**: redirect everything to the log and read only the code, as in Phase 2 (`<command> > .mother/logs/TXX.log 2>&1; echo EXIT=$?`);
 - prefer the command that runs only what the task changed (one test file, one module) over the one that runs everything; the full suite is for the final review.
 Prefer the commands already in MAP.md, which were confirmed.
 

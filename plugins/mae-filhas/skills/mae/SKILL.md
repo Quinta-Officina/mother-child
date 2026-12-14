@@ -76,8 +76,9 @@ Com o tipo, o briefing pode ser mais curto: não explique o que é "editar" ou "
 
 ### Comandos silenciosos (vale para "Verificação obrigatória" e "Checagem da mãe")
 Escreva os comandos na forma que produz menos saída, para a filha gastar menos lendo resultados:
-- use as opções silenciosas da ferramenta: `pytest -q --tb=short`, `npm test --silent`, `go test ./... 2>&1 | tail -20`, `git status -sb`, `git diff --stat`;
-- quando não houver opção silenciosa, corte a saída: `<comando> 2>&1 | tail -30`;
+- use as opções silenciosas da ferramenta: `pytest -q --tb=short`, `npm test --silent`, `set -o pipefail; go test ./... 2>&1 | tail -20`, `git status -sb`, `git diff --stat`;
+- quando não houver opção silenciosa, corte a saída: `set -o pipefail; <comando> 2>&1 | tail -30`. **Sem o `set -o pipefail`, o `tail` esconde a falha** (o código de saída passa a ser o do `tail`, sempre 0);
+- **na "Checagem da mãe" nunca use pipe**: redirecione tudo para o log e leia só o código, como na Fase 2 (`<comando> > .mae/logs/TXX.log 2>&1; echo EXIT=$?`);
 - prefira o comando que roda só o que a tarefa mudou (um arquivo de teste, um módulo) ao que roda tudo; a suíte completa fica para a revisão final.
 Prefira os comandos que já estão no MAPA.md, que foram confirmados.
 

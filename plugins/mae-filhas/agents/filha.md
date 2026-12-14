@@ -19,7 +19,7 @@ Você é uma **sessão filha**. Você recebe o caminho de UM briefing de tarefa.
 2. Leia `.mae/PLANO.md` só se o briefing não for claro o suficiente.
 3. Implemente os passos.
 4. Rode TODOS os comandos de "Verificação obrigatória". Se falhar, corrija e rode de novo (até 3 ciclos).
-   Rode na forma silenciosa: use as opções que encurtam a saída (`-q`, `--silent`, `--tb=short`) e, se não houver, corte com `2>&1 | tail -30`. Leia o erro, não a saída inteira.
+   Rode na forma silenciosa: use as opções que encurtam a saída (`-q`, `--silent`, `--tb=short`) e, se não houver, corte com `set -o pipefail; <comando> 2>&1 | tail -30` (sem o `pipefail`, o `tail` esconde a falha). Leia o erro, não a saída inteira.
 5. Faça uma autorrevisão do diff: bugs óbvios, casos de borda, código morto, segredos expostos.
 6. Escreva o relatório no caminho indicado, neste formato:
 
