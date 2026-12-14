@@ -2,7 +2,7 @@
 
 A "mother" session plans the work in files and delegates each task to a "child" subagent
 with a clean context. The mother reads back only a 5-line status, so her context window
-stays small and you spend fewer tokens. Portuguese version: the separate plugin `mae-filhas` (command `/mae`), described in LEIA-ME.md. Both plugins are in this repository and do the same thing.
+stays small and you spend fewer tokens. It adapts to your language: write your goal in Portuguese, Spanish or any other language and the mother and the children reply and write in it.
 
 ## What it does
 - Writes the plan, one briefing per task and a status table to `.mother/`.
@@ -22,8 +22,6 @@ In Claude Code:
 
 Restart Claude Code. Try: `/mother <your goal>` or `/mother continue`
 
-Prefer Portuguese? Install `mae-filhas@quinta-officina` instead (command `/mae`). Install only one of the two.
-
 ## Use with a plan you already have
 /mother continue with the plan and briefings we already wrote in this conversation
 
@@ -39,4 +37,4 @@ Chat on claude.ai has no subagents, so there it only plans and writes briefings.
 The plugin collects no data. See the privacy policy: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md
 
 ## Changelog
-See CHANGELOG.md. Current version: 1.6.1.
+See CHANGELOG.md. Current version: 1.7.0.

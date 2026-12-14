@@ -2,7 +2,7 @@
 
 A "mother" session plans the work in files and delegates each task to a "child" subagent
 with a clean context. The mother reads back only a 5-line status, so her context window
-stays small and you spend fewer tokens. A Portuguese version is available as the plugin `mae-filhas`.
+stays small and you spend fewer tokens. It answers in your language.
 
 ## What it does
 - Writes the plan, one briefing per task and a status table to the `.mother/` folder.
@@ -25,7 +25,6 @@ Honest note: subagents still count against your usage limit, and there are no be
 
 ## How to use
 After adding the plugin, ask for work with `/mother` followed by your goal, or resume with `/mother continue`.
-Use only one of the two language versions, since both do the same thing.
 
 ## Use with a plan you already have
 Ask: /mother continue with the plan and briefings we already wrote in this conversation

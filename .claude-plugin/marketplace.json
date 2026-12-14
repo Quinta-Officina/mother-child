@@ -5,14 +5,9 @@
   },
   "plugins": [
     {
-      "name": "mae-filhas",
-      "source": "./plugins/mae-filhas",
-      "description": "Sessão mãe orquestradora + subagente filha (economia de tokens)."
-    },
-    {
       "name": "mother-child",
       "source": "./plugins/mother-child",
-      "description": "Mother orchestrator skill + child subagent (English version, token-saving)."
+      "description": "Mother orchestrator skill + child subagent (token-saving). Adapts to the user's language."
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+- Single plugin: the Portuguese plugin was removed. The mother and the children now adapt to the user's language (chat, briefings and reports), keeping file names and status words as written.
+- Removed the Portuguese guide, its zip and its helper script.
+
 ## 1.6.1
 - Plugin text reworded to describe steps in words instead of shell commands, to pass the directory's automatic text check. Behavior is the same.
 
