@@ -35,3 +35,6 @@ Instale só um dos dois: eles fazem a mesma coisa (pastas `.mae/` e `.mother/`).
 
 ## Privacidade
 O plugin não coleta dados. Veja a política de privacidade: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md
+
+## Histórico de versões
+Veja CHANGELOG.md (em inglês). Versão atual: 1.6.0.
