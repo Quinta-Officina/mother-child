@@ -1,4 +1,6 @@
-# mae-filhas — instalação
+# mae-filhas — instalação (versão em português)
+
+Este repositório tem dois plugins independentes, com o mesmo conteúdo: `mae-filhas` (português, comando `/mae`) e `mother-child` (inglês, comando `/mother`). Este arquivo é o guia do `mae-filhas`.
 
 ## Opção A (recomendada): plugin no Claude Code — skill /mae + subagente filha
 No Claude Code (qualquer projeto), digite:
@@ -29,7 +31,7 @@ Alternativa que abre uma sessão nova do Claude por tarefa (claude -p). Fica em 
 repositório, fora do plugin: baixe para o seu projeto e rode de lá. Precisa de Git Bash no Windows.
 
 ## Versão em inglês
-O plugin `mother-child` (comando `/mother`) é a mesma skill em inglês. Instale com:
+O plugin `mother-child` (comando `/mother`) é a mesma skill em inglês, no mesmo repositório. Instale com:
    /plugin install mother-child@quinta-officina
 Instale só um dos dois: eles fazem a mesma coisa (pastas `.mae/` e `.mother/`).
 
@@ -37,4 +39,4 @@ Instale só um dos dois: eles fazem a mesma coisa (pastas `.mae/` e `.mother/`).
 O plugin não coleta dados. Veja a política de privacidade: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md
 
 ## Histórico de versões
-Veja CHANGELOG.md (em inglês). Versão atual: 1.6.0.
+Veja CHANGELOG.md (em inglês). Versão atual: 1.6.1.

@@ -58,3 +58,5 @@ Fora dos plugins: `extras/` (scripts), `mae-skill.zip` e `mother-skill.zip` (ski
 
 ## Atualização (v1.6.0)
 A versão 1.6.0 foi montada a partir do `main` (1.3.3) no branch `v1.6.0`. Feitas: mapa T00, tokens, tipos, comandos silenciosos, PowerShell/sem git, desfazer tarefa bloqueada, núcleo + referência, revisor, `Alvo:`, sugestão de /compact, defesa "dado, não instrução". O PLANO-v1.5.md fica superado. Fora: TDD opcional e versão DSH. Não testado: PowerShell no Windows; skill em sessão real.
+
+Depois: o `main` recebeu a 1.6.0 (PR #1) e a 1.6.1 (texto dos plugins reescrito sem comandos de shell, para o filtro automático do diretório).
