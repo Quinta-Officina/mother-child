@@ -25,9 +25,6 @@ Restart Claude Code. Try: `/mother <your goal>` or `/mother continue`
 ## Use with a plan you already have
 /mother continue with the plan and briefings we already wrote in this conversation
 
-## Extra: run-children.sh (not part of the plugin)
-Alternative that opens a fresh Claude session per task (`claude -p`). It lives in `extras/run-children.sh`
-in this repository, outside the plugin: download it into your project and run it from there. Needs bash (Git Bash on Windows).
 
 ## claude.ai
 `mother-skill.zip` contains the skill alone, for Settings → Capabilities → Skills.
