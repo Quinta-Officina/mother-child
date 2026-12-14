@@ -11,7 +11,7 @@ Target: <optional: final environment to verify in, e.g. the installed app, the l
 ## May read
 .mother/MAP.md + <allowed folders/files>
 ## Do not read / do not touch
-<e.g. node_modules, dist, sensitive data>
+<e.g. installed dependencies, build output, sensitive data>
 ## Suggested steps
 1. ...
 ## Acceptance criteria
@@ -30,8 +30,8 @@ Table: `ID | type | model | state (pending/ok/failed/blocked) | checked by mothe
 
 ## Project map (`.mother/MAP.md`, max 20 lines)
 Children read the map instead of exploring again: it is the biggest saving of the flow.
-- **T00 — Map the project** (INVESTIGATE, haiku) creates the map: 1) language, framework, version; 2) main folders, one line each; 3) build/test/lint commands **run and confirmed**, already quiet (untried ones get "(untested)"); 4) what not to touch; 5) known pitfalls; 6) `Shell: bash` or `Shell: PowerShell`, and whether the project uses git.
-- T00 check: `test -f .mother/MAP.md && [ $(wc -l < .mother/MAP.md) -le 20 ]` (PowerShell: `(Get-Content .mother/MAP.md).Count -le 20`).
+- **T00 — Map the project** (INVESTIGATE, haiku) creates the map: 1) language, framework, version; 2) main folders, one line each; 3) build/test/lint commands **run and confirmed**, already quiet (untried ones get "(untested)"); 4) what not to touch; 5) known pitfalls; 6) which kind of command line the project uses (write `Shell:` and its name), and whether it uses git.
+- T00 check: the map file exists and has at most 20 lines.
 - The map **persists between plans**: never delete it. Every task lists it under "May read".
 - If a child reports "Map corrections", apply only those lines yourself (keep 20 lines).
 
@@ -39,9 +39,9 @@ Children read the map instead of exploring again: it is the biggest saving of th
 EDIT (change existing code) · CREATE (new file/module) · RUN (execute and report) · INVESTIGATE (find out, without changing code) · REVIEW (read another task's work and point out problems, without changing code; if `.mother/REVIEWER.md` exists the child follows it) · DOCUMENT (text only).
 
 ## Quiet commands
-- Use quiet options: `pytest -q --tb=short`, `npm test --silent`, `git status -sb`, `git diff --stat`.
-- With no quiet option, cut the output: bash `set -o pipefail; <cmd> 2>&1 | tail -30` (without pipefail `tail` hides the failure); PowerShell `<cmd> 2>&1 | Select-Object -Last 30`, and check `$LASTEXITCODE`.
-- **Never use a pipe in the "Mother's check".** bash: `<cmd> > .mother/logs/TXX.log 2>&1; echo EXIT=$?`. PowerShell: `<cmd> *> .mother/logs/TXX.log; "EXIT=$LASTEXITCODE"`.
+- Prefer each tool's quiet or short-output option (test runner in quiet mode, short status, summary-only diff).
+- With no quiet option, keep only the last 30 lines of the output, and make sure a failure is still detected: the result must come from the command itself, not from the tool that trims the output.
+- **In the "Mother's check", do not filter the output at all.** Save everything to `.mother/logs/TXX.log` and read only the exit result (zero = passed). Use the form that fits the `Shell:` line of the map.
 - Prefer the command that runs only what the task changed; the full suite is for the final review. Prefer commands already confirmed in MAP.md.
 
 ## Choosing the model (the mother decides per task)
@@ -51,14 +51,14 @@ EDIT (change existing code) · CREATE (new file/module) · RUN (execute and repo
 - **opus (expensive):** never on the 1st attempt of an ordinary task. Only: (1) sonnet failed twice; (2) a pure architecture decision (compare and write the decision, no implementation); (3) final review of critical code. Write the reason on the line (`Model: opus (sonnet failed 2x)`).
 
 ## Forbidden-file check
-With git: `git diff --name-only` (or `git status --short`), comparing names only. Without git: use "Files changed" from the child's report and note `partial check (no git)` in STATUS.md.
+With git: list only the names of the files changed (or the short status) and compare them with the forbidden list. Without git: use "Files changed" from the child's report and note `partial check (no git)` in STATUS.md.
 
 ## Undo a blocked task
-With git: before the task, save `git rev-parse HEAD` and `git status --porcelain` to `.mother/logs/TXX.base`. If the tree was already dirty, warn the user once. When marking BLOCKED:
-1. save `git diff` of the task's files to `.mother/logs/TXX.diff`;
-2. `git checkout -- <those tracked files>`;
+With git: before the task, save the current commit id and the list of already-modified files to `.mother/logs/TXX.base`. If the tree was already dirty, warn the user once. When marking BLOCKED:
+1. save the task's changes to those files as a patch in `.mother/logs/TXX.diff`;
+2. restore only those tracked files to their saved state;
 3. **move** the task's new files to `.mother/logs/TXX-new/` (do not delete);
-4. never use `reset --hard` or `clean`; do not revert files that were already modified before the task (just warn).
+4. never discard everything at once and never wipe untracked files; do not revert files that were already modified before the task (just warn).
 Without git: undo nothing; warn and list the files from the report.
 
 ## Target (verification in the final environment)

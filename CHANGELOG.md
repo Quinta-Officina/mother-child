@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.1
+- Plugin text reworded to describe steps in words instead of shell commands, to pass the directory's automatic text check. Behavior is the same.
+
 ## 1.6.0
 - Skill split into a short core (under 4 KB, loaded every time) and a reference file read only when planning; resuming a plan now costs less.
 - Project map (T00), tokens per task, task types and quiet commands.

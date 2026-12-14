@@ -14,7 +14,7 @@ e você gasta menos tokens. Há uma versão em inglês, o plugin `mother-child`.
 - Mapeia o projeto uma vez, num resumo curto que toda filha lê em vez de explorar de novo.
 - Informa os tokens gastos por tarefa e o total no final.
 - Desfaz com segurança uma tarefa bloqueada quando o projeto usa git, e avisa quando não consegue.
-- Funciona com bash e PowerShell, com ou sem git.
+- Funciona no Windows, Mac e Linux, com ou sem controle de versão.
 - Regras opcionais de revisor que só reportam achados reais e aceitam zero achados.
 - Sugere compactar ou abrir uma sessão nova nos momentos certos.
 

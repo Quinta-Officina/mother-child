@@ -14,7 +14,7 @@ stays small and you spend fewer tokens. A Portuguese version is available as the
 - Maps the project once in a short summary that every child reads instead of exploring again.
 - Reports the tokens spent by each task and the total at the end.
 - Undoes a blocked task safely when the project uses git, and warns when it cannot.
-- Works with bash and PowerShell, with or without git.
+- Works on Windows, Mac and Linux, with or without version control.
 - Optional reviewer rules that report only real findings and accept zero findings.
 - Suggests compacting or starting a new session at the right moments.
 
@@ -25,7 +25,7 @@ Honest note: subagents still count against your usage limit, and there are no be
 
 ## How to use
 After adding the plugin, ask for work with `/mother` followed by your goal, or resume with `/mother continue`.
-Install only one of the two language versions, since both do the same thing.
+Use only one of the two language versions, since both do the same thing.
 
 ## Use with a plan you already have
 Ask: /mother continue with the plan and briefings we already wrote in this conversation

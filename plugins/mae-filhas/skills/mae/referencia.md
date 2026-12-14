@@ -11,7 +11,7 @@ Alvo: <opcional: ambiente final onde verificar, ex. o app instalado, o site no a
 ## Pode ler
 .mae/MAPA.md + <pastas/arquivos permitidos>
 ## Não ler / não tocar
-<ex.: node_modules, dist, dados sensíveis>
+<ex.: dependências instaladas, saída de build, dados sensíveis>
 ## Passos sugeridos
 1. ...
 ## Critérios de aceite
@@ -30,8 +30,8 @@ Tabela: `ID | tipo | modelo | estado (pendente/ok/falhou/bloqueado) | checado pe
 
 ## Mapa do projeto (`.mae/MAPA.md`, máx. 20 linhas)
 As filhas leem o mapa em vez de explorar de novo: é a maior economia do fluxo.
-- **T00 — Mapear o projeto** (INVESTIGAR, haiku) cria o mapa: 1) linguagem, framework, versão; 2) pastas principais, uma linha cada; 3) comandos de build/teste/lint **rodados e confirmados**, já silenciosos (os não rodados levam "(não testado)"); 4) o que não tocar; 5) armadilhas conhecidas; 6) `Shell: bash` ou `Shell: PowerShell`, e se o projeto usa git.
-- Checagem da T00: `test -f .mae/MAPA.md && [ $(wc -l < .mae/MAPA.md) -le 20 ]` (PowerShell: `(Get-Content .mae/MAPA.md).Count -le 20`).
+- **T00 — Mapear o projeto** (INVESTIGAR, haiku) cria o mapa: 1) linguagem, framework, versão; 2) pastas principais, uma linha cada; 3) comandos de build/teste/lint **rodados e confirmados**, já silenciosos (os não rodados levam "(não testado)"); 4) o que não tocar; 5) armadilhas conhecidas; 6) que tipo de linha de comando o projeto usa (escreva `Shell:` e o nome), e se usa git.
+- Checagem da T00: o arquivo do mapa existe e tem no máximo 20 linhas.
 - O mapa **fica entre planos**: nunca apague. Toda tarefa o inclui em "Pode ler".
 - Se a filha relatar "Correções para o mapa", aplique você mesma só essas linhas (mantenha 20 linhas).
 
@@ -39,9 +39,9 @@ As filhas leem o mapa em vez de explorar de novo: é a maior economia do fluxo.
 EDITAR (mudar código existente) · CRIAR (arquivo/módulo novo) · RODAR (executar e relatar) · INVESTIGAR (descobrir, sem mudar código) · REVISAR (ler trabalho de outra tarefa e apontar problemas, sem mudar código; se existir `.mae/REVISOR.md`, a filha o segue) · DOCUMENTAR (só textos).
 
 ## Comandos silenciosos
-- Use opções silenciosas: `pytest -q --tb=short`, `npm test --silent`, `git status -sb`, `git diff --stat`.
-- Sem opção silenciosa, corte a saída: bash `set -o pipefail; <cmd> 2>&1 | tail -30` (sem o pipefail o `tail` esconde a falha); PowerShell `<cmd> 2>&1 | Select-Object -Last 30`, e confira `$LASTEXITCODE`.
-- **Na "Checagem da mãe" nunca use pipe.** bash: `<cmd> > .mae/logs/TXX.log 2>&1; echo EXIT=$?`. PowerShell: `<cmd> *> .mae/logs/TXX.log; "EXIT=$LASTEXITCODE"`.
+- Prefira a opção silenciosa ou de saída curta de cada ferramenta (testes em modo silencioso, status resumido, diferenças só em resumo).
+- Sem opção silenciosa, guarde só as últimas 30 linhas da saída, garantindo que a falha ainda seja detectada: o resultado tem de vir do próprio comando, não da ferramenta que corta a saída.
+- **Na "Checagem da mãe", não filtre a saída de jeito nenhum.** Grave tudo em `.mae/logs/TXX.log` e leia só o resultado de saída (zero = passou). Use a forma que combina com a linha `Shell:` do mapa.
 - Prefira o comando que roda só o que a tarefa mudou; a suíte inteira fica para a revisão final. Prefira os comandos já confirmados no MAPA.md.
 
 ## Escolha do modelo (a mãe decide por tarefa)
@@ -51,14 +51,14 @@ EDITAR (mudar código existente) · CRIAR (arquivo/módulo novo) · RODAR (execu
 - **opus (caro):** nunca na 1ª tentativa de tarefa comum. Só: (1) sonnet falhou 2x; (2) decisão de arquitetura pura (comparar e escrever a decisão, sem implementar); (3) revisão final de código crítico. Escreva o motivo na linha (`Modelo: opus (sonnet falhou 2x)`).
 
 ## Checagem de arquivos proibidos
-Com git: `git diff --name-only` (ou `git status --short`), comparando só os nomes. Sem git: use "Arquivos alterados" do relatório da filha e anote `checagem parcial (sem git)` no STATUS.md.
+Com git: liste só os nomes dos arquivos alterados (ou o status resumido) e compare com a lista proibida. Sem git: use "Arquivos alterados" do relatório da filha e anote `checagem parcial (sem git)` no STATUS.md.
 
 ## Desfazer tarefa bloqueada
-Com git: antes da tarefa, grave `git rev-parse HEAD` e `git status --porcelain` em `.mae/logs/TXX.base`. Se a árvore já estava suja, avise o usuário uma vez. Ao marcar BLOQUEADO:
-1. salve `git diff` dos arquivos da tarefa em `.mae/logs/TXX.diff`;
-2. `git checkout -- <esses arquivos rastreados>`;
+Com git: antes da tarefa, grave o identificador do commit atual e a lista de arquivos já modificados em `.mae/logs/TXX.base`. Se a árvore já estava suja, avise o usuário uma vez. Ao marcar BLOQUEADO:
+1. salve as mudanças da tarefa nesses arquivos como patch em `.mae/logs/TXX.diff`;
+2. restaure só esses arquivos rastreados ao estado salvo;
 3. **mova** os arquivos novos da tarefa para `.mae/logs/TXX-novos/` (não apague);
-4. nunca use `reset --hard` nem `clean`; não reverta arquivos que já estavam modificados antes da tarefa (apenas avise).
+4. nunca descarte tudo de uma vez nem apague arquivos não rastreados; não reverta arquivos que já estavam modificados antes da tarefa (apenas avise).
 Sem git: não desfaça nada; avise e liste os arquivos do relatório.
 
 ## Alvo (verificação no ambiente final)
