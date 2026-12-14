@@ -37,3 +37,6 @@ Chat on claude.ai has no subagents, so there it only plans and writes briefings.
 
 ## Privacy
 The plugin collects no data. See the privacy policy: https://github.com/Quinta-Officina/mother-child/blob/main/PRIVACY.md
+
+## Changelog
+See CHANGELOG.md. Current version: 1.6.0.

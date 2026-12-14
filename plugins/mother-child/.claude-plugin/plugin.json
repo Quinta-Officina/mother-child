@@ -1,6 +1,6 @@
 {
   "name": "mother-child",
-  "version": "1.3.3",
+  "version": "1.6.0",
   "description": "Mother + child sessions workflow: the mother plans in files and delegates each task to a subagent with a clean context, reading back only a short status. Cheap models by default, with automatic model escalation and a mother-side test check. Saves tokens.",
   "author": {
     "name": "Quinta-Officina"

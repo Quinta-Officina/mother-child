@@ -11,6 +11,17 @@ e você gasta menos tokens. Há uma versão em inglês, o plugin `mother-child`.
 - Refaz tarefas que falharam subindo a escada de modelos (máx. 2 correções, máx. 1 tentativa com opus) e depois marca como bloqueada.
 - Junta as dúvidas para você e pergunta todas no final.
 - Retoma do arquivo de status salvo com `/mae continuar`.
+- Mapeia o projeto uma vez, num resumo curto que toda filha lê em vez de explorar de novo.
+- Informa os tokens gastos por tarefa e o total no final.
+- Desfaz com segurança uma tarefa bloqueada quando o projeto usa git, e avisa quando não consegue.
+- Funciona com bash e PowerShell, com ou sem git.
+- Regras opcionais de revisor que só reportam achados reais e aceitam zero achados.
+- Sugere compactar ou abrir uma sessão nova nos momentos certos.
+
+## Por que existe e para quem é
+Feito para quem usa planos limitados, para iniciantes e para quem quer que modelos baratos façam a maior parte do trabalho. Cada tarefa roda num contexto limpo, então a conversa principal fica pequena.
+Não é para tarefas pequenas de uma vez só, para fluxos com teste obrigatório antes do código ou varredura de segurança, nem para orçamento ilimitado.
+Nota honesta: os subagentes ainda contam no seu limite de uso, e ainda não há medições comparativas.
 
 ## Como usar
 Depois de adicionar o plugin, peça trabalho com `/mae` seguido do seu objetivo, ou retome com `/mae continuar`.

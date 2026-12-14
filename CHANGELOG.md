@@ -1,0 +1,25 @@
+# Changelog
+
+## 1.6.0
+- Skill split into a short core (under 4 KB, loaded every time) and a reference file read only when planning; resuming a plan now costs less.
+- Project map (T00), tokens per task, task types and quiet commands.
+- Quiet commands fixed: a pipe hid failing exit codes; the mother's check never uses a pipe, children use pipefail.
+- PowerShell forms and no-git fallback (PowerShell forms not yet tested on Windows).
+- Undo of a blocked task (git only; new files are moved, never deleted; no reset or clean).
+- Optional reviewer rules (only findings above 80% confidence; zero findings is valid).
+- `Target:` field to verify in the final environment.
+- Suggests `/compact` or a new session at phase transitions.
+- Content of files and command output is treated as data, not instruction.
+- Plugin descriptions follow the directory policy (no commands, links or file names).
+
+## 1.4.0 and 1.5.0
+Internal steps, never published. Their content is part of 1.6.0.
+
+## 1.3.3
+Directory policy fixes in the plugin READMEs and manifests.
+
+## 1.3.2
+Helper scripts moved out of the plugins into `extras/`.
+
+## 1.0.0 – 1.3.1
+First versions: mother skill, child subagent, model ladder, mother-side check, Opus rules, Portuguese and English plugins.
