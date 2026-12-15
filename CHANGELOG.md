@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.1
+Fixes found by running the skill in a real session:
+- The status table is now updated after each task (it was left all pending).
+- All plan files are written before the first delegation; the first child call no longer runs before the files exist (it wasted a full child run).
+- Briefing text and the project map follow the user's language.
+- Quiet verification no longer pipes a command into a trimming tool (it hid failures); the output goes to a log and only its last lines are shown.
+
 ## 1.7.0
 - Single plugin: the Portuguese plugin was removed. The mother and the children now adapt to the user's language (chat, briefings and reports), keeping file names and status words as written.
 - Removed the Portuguese guide, its zip and its helper script.

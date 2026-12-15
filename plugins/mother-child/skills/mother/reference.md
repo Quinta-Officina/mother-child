@@ -40,7 +40,7 @@ EDIT (change existing code) · CREATE (new file/module) · RUN (execute and repo
 
 ## Quiet commands
 - Prefer each tool's quiet or short-output option (test runner in quiet mode, short status, summary-only diff).
-- With no quiet option, keep only the last 30 lines of the output, and make sure a failure is still detected: the result must come from the command itself, not from the tool that trims the output.
+- With no quiet option, never send the command's output into a trimming tool: a pipe reports the status of its last step, so a failing command looks like success. Save the whole output to a file in `.mother/logs/` and then show only the last 30 lines of that file. Write this exact form in the briefing's verification section.
 - **In the "Mother's check", do not filter the output at all.** Save everything to `.mother/logs/TXX.log` and read only the exit result (zero = passed). Use the form that fits the `Shell:` line of the map.
 - Prefer the command that runs only what the task changed; the full suite is for the final review. Prefer commands already confirmed in MAP.md.
 
