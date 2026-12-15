@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.2
+- Listing links added to the plugin manifest: homepage, documentation and support (the repository issues page). No change to behavior.
+
 ## 1.7.1
 Fixes found by running the skill in a real session:
 - The status table is now updated after each task (it was left all pending).
